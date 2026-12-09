@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Igor Kravchenko <igor.kravchenko05@gmail.com>
+Date: Fri, 24 Jul 2026 12:00:00 +0000
+Subject: [PATCH] dt-bindings: clk: qcom: ipq9574: add WCSS Q6 clocks
+
+Add the remaining IPQ9574 GCC clock IDs used by the Q6 WCSS remoteproc
+bring-up path. Linux 6.12.121 already provides most of the WCSS branch
+clocks; only the post-boot WCSS/Q6 AXI clocks are still missing.
+
+Signed-off-by: Igor Kravchenko <igor.kravchenko05@gmail.com>
+---
+ include/dt-bindings/clock/qcom,ipq9574-gcc.h | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+--- a/include/dt-bindings/clock/qcom,ipq9574-gcc.h
++++ b/include/dt-bindings/clock/qcom,ipq9574-gcc.h
+@@ -221,4 +221,8 @@
+ #define GCC_PCIE2_PIPE_CLK				212
+ #define GCC_PCIE3_PIPE_CLK				213
+ #define GPLL0_OUT_AUX					214
++#define GCC_WCSS_AHB_S_CLK				215
++#define GCC_WCSS_AXI_M_CLK				216
++#define GCC_Q6_AXIM2_CLK				217
++
+ #endif

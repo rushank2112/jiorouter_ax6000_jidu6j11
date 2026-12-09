@@ -24,3 +24,20 @@ define Device/qcom_rdp433
 	IMAGE/sysupgrade.bin := append-kernel | pad-to 64k | append-rootfs | pad-rootfs | check-size | append-metadata
 endef
 TARGET_DEVICES += qcom_rdp433
+
+define Device/jiorouter_ax6000-jidu6j11
+	$(call Device/FitImage)
+	$(call Device/UbiFit)
+	DEVICE_VENDOR := JioRouter
+	DEVICE_MODEL := AX6000
+	DEVICE_VARIANT := JIDU6J11
+	DEVICE_DTS := ipq9574-jiorouter-ax6000-jidu6j11
+	SOC := ipq9574
+	BLOCKSIZE := 128k
+	PAGESIZE := 2048
+	DEVICE_PACKAGES := kmod-ath11k-ahb kmod-ath11k-pci \
+		ath11k-firmware-ipq9574 ath11k-firmware-qcn9074 \
+		ipq-wifi-jiorouter_ax6000-jidu6j11 \
+		kmod-ledtrig-netdev
+endef
+TARGET_DEVICES += jiorouter_ax6000-jidu6j11

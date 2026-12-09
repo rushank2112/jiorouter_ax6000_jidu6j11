@@ -1,0 +1,41 @@
+#!/bin/sh
+
+# Copyright (c) 2026 The OpenWrt Project
+#
+# ath11k requests <fw.dir>/cal-<bus>-<devname>.bin at QMI time and only
+# afterwards falls back to caldata.bin.  Upstream ath11k in OpenWrt 25.12
+# has no nvmem calibration cell support, so the calibration blob has to be
+# materialised in /lib/firmware from the factory data partition before the
+# QMI event is answered by procd's load-firmware handler.
+#
+# JioRouter AX6000 (JIDU6J11): the vendor bootloader device tree exposes the
+# two calibration blobs as nvmem cells inside "0:ART":
+#   calibration@1000  -> IPQ9574 (2.4 GHz, AHB,   u32 c000000.wifi)
+#   calibration@4c000 -> QCN9074 (5 GHz,   PCIe0, 0001:01:00.0)
+# Both are 0x20000 (128 KiB) which equals the ath11k hw_params board_size.
+
+[ -e /lib/firmware/$FIRMWARE ] && exit 0
+
+. /lib/functions/caldata.sh
+
+board=$(board_name)
+
+case "$FIRMWARE" in
+"ath11k/IPQ9574/hw1.0/cal-ahb-c000000.wifi.bin")
+	case "$board" in
+	jiorouter,ax6000-jidu6j11)
+		caldata_extract "0:ART" 0x1000 0x20000
+		;;
+	esac
+	;;
+"ath11k/QCN9074/hw1.0/cal-pci-0001:01:00.0.bin")
+	case "$board" in
+	jiorouter,ax6000-jidu6j11)
+		caldata_extract "0:ART" 0x4c000 0x20000
+		;;
+	esac
+	;;
+*)
+	exit 1
+	;;
+esac
